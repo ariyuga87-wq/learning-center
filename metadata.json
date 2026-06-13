@@ -1,0 +1,6 @@
+{
+  "name": "TABMUSAKE Learning Center",
+  "description": "Platform pembelajaran modern gamified untuk SMK Teknik Alat Berat, dilengkapi dengan Sertifikat Digital dan Skill Passport",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

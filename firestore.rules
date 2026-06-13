@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global safety net - Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // Auth & Identity primitive checkers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Collection: Users
+    match /users/{userId} {
+      allow read: if isSignedIn() && isValidId(userId);
+      allow create: if isSignedIn() && isValidId(userId);
+      allow update, delete: if isSignedIn() && isValidId(userId);
+    }
+    
+    // Collection: Student Gamification (completed modules, video completion, XP totals)
+    match /gamification/{userId} {
+      allow read: if isSignedIn() && isValidId(userId);
+      allow create: if isSignedIn() && isValidId(userId);
+      allow update: if isSignedIn() && isValidId(userId);
+    }
+    
+    // Collection: Quizizz Submissions (screenshots, honest pledge audit)
+    match /quiz_submissions/{submissionId} {
+      allow read: if isSignedIn() && isValidId(submissionId);
+      allow create: if isSignedIn() && isValidId(submissionId);
+      allow update: if isSignedIn() && isValidId(submissionId);
+    }
+    
+    // Collection: Digital Issued Certificates
+    match /certificates/{certificateId} {
+      allow read: if isSignedIn() && isValidId(certificateId);
+      allow create: if isSignedIn() && isValidId(certificateId);
+      allow update: if isSignedIn() && isValidId(certificateId);
+    }
+    
+    // Collection: System Analytics stats
+    match /analytics/{analyticsId} {
+      allow read: if isSignedIn() && isValidId(analyticsId);
+      allow create: if isSignedIn() && isValidId(analyticsId);
+      allow update: if isSignedIn() && isValidId(analyticsId);
+    }
+  }
+}

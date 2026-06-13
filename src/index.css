@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;550;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-zinc-900: #1a1a1a;
+  --color-zinc-950: #111111;
+  --color-zinc-800: #333333;
+  --color-zinc-805: #333333;
+  --color-zinc-850: #333333;
+  --color-zinc-855: #333333;
+  
+  --color-yellow-500: #FFB800;
+  --color-yellow-400: #FFC933;
+  --color-yellow-600: #E6A600;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Custom global styles mapping the Vibrant Palette */
+body {
+  background-color: #111111;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Premium Card Border Marker - Vibrant Palette style */
+.vibrant-card-accent {
+  border-left: 4px solid #FFB800;
+}
+
+/* Custom button hover behavior for Vibrant yellow */
+.btn-vibrant-primary {
+  background-color: #FFB800;
+  color: #000000;
+  font-weight: 900;
+  transition: all 0.2s ease;
+}
+.btn-vibrant-primary:hover {
+  background-color: #FFC933;
+  transform: translateY(-1px);
+}
+
+/* Webkit scrollbar formatting for consistent UI aesthetics */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFB800;
+}

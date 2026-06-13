@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Account details for user roles (ADMIN, GURU, SISWA)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique user ID" },
+        "email": { "type": "string", "description": "User email address" },
+        "fullName": { "type": "string", "description": "Full name of the user" },
+        "role": { "type": "string", "enum": ["ADMIN", "GURU", "SISWA"], "description": "System role" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PENDING", "REJECTED"], "description": "Approval status" },
+        "nis": { "type": "string", "description": "Nomor Induk Siswa" },
+        "kelas": { "type": "string", "description": "Class identifier" },
+        "jurusan": { "type": "string", "description": "Major/Vocational path" },
+        "registrationDate": { "type": "string", "description": "Date registered" },
+        "password": { "type": "string", "description": "Login password" }
+      },
+      "required": ["id", "email", "fullName", "role", "status", "registrationDate"]
+    },
+    "StudentGamification": {
+      "title": "StudentGamification",
+      "description": "Real-time records of gamified student progression, completed elements, and XP totals",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner student's ID" },
+        "fullName": { "type": "string", "description": "Cache of owner's full name" },
+        "nis": { "type": "string", "description": "Cache of owner's NIS" },
+        "kelas": { "type": "string", "description": "Cache of owner's class" },
+        "xp": { "type": "integer", "description": "Academic XP score" },
+        "completedSubMaterials": { "type": "array", "description": "List of sub-materials completed" },
+        "completedVideos": { "type": "array", "description": "List of videos completed" },
+        "completedQuizzes": { "type": "array", "description": "List of quizzes completed" },
+        "quizScores": { "type": "object", "description": "Map of Quizizz sub-material IDs to student quiz scores" },
+        "unlockedBadgeIds": { "type": "array", "description": "Badges earned" },
+        "lastActiveDate": { "type": "string", "description": "ISO date of last active session" },
+        "dailyActivity": { "type": "object", "description": "Logs tracking current-day progress limits" }
+      },
+      "required": ["userId", "fullName", "xp", "completedSubMaterials", "completedVideos", "completedQuizzes", "unlockedBadgeIds"]
+    },
+    "QuizizzSubmission": {
+      "title": "QuizizzSubmission",
+      "description": "Quiz integrity package showing proof of completion for teacher approval",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "ID of submission" },
+        "userId": { "type": "string", "description": "Siswa user ID" },
+        "studentName": { "type": "string", "description": "Full name of the student" },
+        "studentNis": { "type": "string", "description": "NIS of student" },
+        "studentClass": { "type": "string", "description": "Class of student" },
+        "subMaterialId": { "type": "string", "description": "ID of the submaterial quiz" },
+        "subMaterialTitle": { "type": "string", "description": "Topic Title" },
+        "score": { "type": "integer", "description": "Quizizz raw performance score" },
+        "uploadedScreenshot": { "type": "string", "description": "Valid screenshot data URI" },
+        "pledgeChecked": { "type": "boolean", "description": "Verification of honesty pledge" },
+        "submittedAt": { "type": "string", "description": "Datetime string of submission" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"], "description": "Approval/audit status" },
+        "reviewedBy": { "type": "string", "description": "Teacher reviewer name" },
+        "reviewedAt": { "type": "string", "description": "Timestamp of review" },
+        "notes": { "type": "string", "description": "Special feedback from teacher" }
+      },
+      "required": ["id", "userId", "studentName", "subMaterialId", "score", "pledgeChecked", "submittedAt", "status"]
+    },
+    "IssuedCertificate": {
+      "title": "IssuedCertificate",
+      "description": "Digitally generated certificates indicating complete competence in material topics",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Generated unique certificate serial ID" },
+        "studentId": { "type": "string", "description": "Siswa user ID" },
+        "studentName": { "type": "string", "description": "Student recipient name" },
+        "studentNis": { "type": "string", "description": "NIS tracker" },
+        "studentClass": { "type": "string", "description": "Class of student" },
+        "materialId": { "type": "string", "description": "ID of the certified main topic" },
+        "materialTitle": { "type": "string", "description": "Topic title certified" },
+        "serialNumber": { "type": "string", "description": "Official serial code format" },
+        "dateIssued": { "type": "string", "description": "ISO date of certificate generation" },
+        "verificationCode": { "type": "string", "description": "Sha hash or public verification tag" },
+        "digitalSignature": { "type": "string", "description": "Verifier signature name" }
+      },
+      "required": ["id", "studentId", "studentName", "materialId", "materialTitle", "serialNumber", "dateIssued", "verificationCode", "digitalSignature"]
+    },
+    "SystemAnalytics": {
+      "title": "SystemAnalytics",
+      "description": "Global usage metrics aggregated in single registry document",
+      "type": "object",
+      "properties": {
+        "dailyVisits": { "type": "array", "description": "List of stats per date" },
+        "weeklyVisits": { "type": "array", "description": "Weekly aggregates" },
+        "monthlyVisits": { "type": "array", "description": "Monthly aggregates" },
+        "totalLogins": { "type": "integer", "description": "Total session login counters" },
+        "popularMaterials": { "type": "array", "description": "Most viewed subjects arrays" },
+        "unpopularMaterials": { "type": "array", "description": "Least viewed subjects arrays" },
+        "dailyLearningActivity": { "type": "array", "description": "Aggregate daily activity indexes" }
+      },
+      "required": ["totalLogins", "dailyVisits", "weeklyVisits", "monthlyVisits"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserAccount",
+      "description": "Core listing of authorized users indexed by system identifier"
+    },
+    "/gamification/{userId}": {
+      "schema": "StudentGamification",
+      "description": "Student gamification progression maps indexed by student identifier"
+    },
+    "/quiz_submissions/{submissionId}": {
+      "schema": "QuizizzSubmission",
+      "description": "Verification ledger mapping integrity submissions by unique request keys"
+    },
+    "/certificates/{certificateId}": {
+      "schema": "IssuedCertificate",
+      "description": "Digital registry of verified certificates of competence"
+    },
+    "/analytics/{analyticsId}": {
+      "schema": "SystemAnalytics",
+      "description": "Global statistical tracking documents"
+    }
+  }
+}
